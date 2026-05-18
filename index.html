@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Navigation Menu</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+/* BODY */
+body{
+    height:2000px;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.4s;
+    z-index:1000;
+}
+
+/* LOGO */
+.logo{
+    color:white;
+    font-size:35px;
+    font-weight:bold;
+}
+
+/* MENU */
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+/* MENU ITEMS */
+nav ul li{
+    margin-left:25px;
+}
+
+/* MENU LINKS */
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+    padding:10px 18px;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+/* HOVER EFFECT */
+nav ul li a:hover{
+    background:#2d7ff9;
+    color:white;
+}
+
+/* NAVBAR STYLE AFTER SCROLL */
+nav.scrolled{
+    background:black;
+    box-shadow:0 2px 10px rgba(0,0,0,0.5);
+    padding:15px 50px;
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.5),
+    rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+}
+
+/* HEADING */
+.hero h1{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+/* PARAGRAPH */
+.hero p{
+    font-size:25px;
+    margin-bottom:25px;
+}
+
+/* BUTTON */
+.hero button{
+    padding:15px 35px;
+    border:none;
+    background:#2d7ff9;
+    color:white;
+    font-size:20px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    transform:scale(1.05);
+}
+
+/* CONTENT SECTION */
+.content{
+    padding:100px 40px;
+    text-align:center;
+}
+
+.content h2{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.content p{
+    font-size:22px;
+    color:#555;
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION MENU -->
+<nav id="navbar">
+
+    <div class="logo">My Website</div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <h1>Interactive Navigation Menu</h1>
+
+    <p>
+        Hover over the menu items and scroll down
+        to see the navbar color change.
+    </p>
+
+    <button>Explore More</button>
+
+</section>
+
+<!-- CONTENT -->
+<section class="content">
+
+    <h2>About This Project</h2>
+
+    <p>
+        This project is created using HTML, CSS,
+        and JavaScript. The navigation menu stays
+        fixed at the top, changes color while scrolling,
+        and provides hover effects on menu items.
+    </p>
+
+</section>
+
+<script>
+
+/* SELECT NAVBAR */
+const navbar = document.getElementById("navbar");
+
+/* SCROLL EVENT */
+window.addEventListener("scroll", function(){
+
+    if(window.scrollY > 50){
+
+        navbar.classList.add("scrolled");
+
+    }
+    else{
+
+        navbar.classList.remove("scrolled");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
